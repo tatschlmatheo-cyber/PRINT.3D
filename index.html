@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRINT.3D — Print on Demand · Linz, Österreich</title>
+  <meta name="description" content="Premium 3D-Print-on-Demand aus Linz. Individuelle Objekte, präzise gedruckt mit dem Bambu Lab A1 Mini — vom Entwurf bis zur Haustür." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --purple: #7c6af7;
+      --purple-dark: #6a58e0;
+      --bg: #0a0a0f;
+      --bg2: #12121c;
+      --bg3: #0f0f1a;
+      --border: #1e1e2e;
+      --border2: #3d3d5c;
+      --text: #e8e8f0;
+      --muted: #6b6b8a;
+      --teal: #4ecdc4;
+      --green: #27c93f;
+      --amber: #f7b731;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 40px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(10,10,15,0.92);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--purple);
+      letter-spacing: 0.05em;
+      text-decoration: none;
+    }
+    .logo span { color: var(--text); }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      background: var(--purple);
+      color: #fff;
+      padding: 5px 12px;
+      border-radius: 4px;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 80px 40px 64px;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -120px; left: -120px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(124,106,247,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .hero-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--purple);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: 46px;
+      font-weight: 600;
+      line-height: 1.12;
+      color: var(--text);
+      margin-bottom: 20px;
+      letter-spacing: -0.025em;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--purple);
+    }
+
+    .hero p {
+      font-size: 16px;
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 32px;
+      max-width: 440px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      background: var(--purple);
+      color: #fff;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: var(--purple-dark); transform: translateY(-2px); }
+
+    .btn-ghost {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 12px 28px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      display: inline-block;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--purple); color: var(--text); }
+
+    /* ── PRINTER TERMINAL ── */
+    .printer-visual {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .printer-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dot-r { background: #ff5f56; }
+    .dot-y { background: #ffbd2e; }
+    .dot-g { background: #27c93f; }
+
+    .printer-title {
+      margin-left: 10px;
+      color: var(--border2);
+      font-size: 11px;
+    }
+
+    .code-line {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 7px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .ln { color: var(--border2); min-width: 20px; text-align: right; user-select: none; }
+    .cp { color: var(--purple); }
+    .ct { color: var(--teal); }
+    .ca { color: var(--amber); }
+    .cg { color: var(--muted); }
+    .cok { color: var(--green); }
+
+    .progress-bar {
+      margin-top: 20px;
+      background: var(--border);
+      border-radius: 3px;
+      height: 3px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 68%;
+      background: var(--purple);
+      border-radius: 3px;
+      animation: prog 3s ease-in-out infinite alternate;
+    }
+    @keyframes prog { from { width: 35%; } to { width: 88%; } }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 8px;
+      font-size: 10px;
+      color: var(--border2);
+    }
+
+    /* ── STATS ── */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stat {
+      background: var(--bg);
+      padding: 28px 40px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--purple);
+      margin-bottom: 6px;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    /* ── SECTIONS ── */
+    .section {
+      padding: 64px 40px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-full {
+      padding: 64px 40px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 40px;
+    }
+
+    .section-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--border2);
+      letter-spacing: 0.1em;
+      white-space: nowrap;
+    }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .section-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── PRODUCTS ── */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .product-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+
+    .product-card:hover {
+      border-color: var(--purple);
+      transform: translateY(-3px);
+    }
+
+    .product-img {
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg3);
+      border-bottom: 1px solid var(--border);
+      font-size: 48px;
+      position: relative;
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      background: var(--purple);
+      color: #fff;
+      padding: 3px 8px;
+      border-radius: 3px;
+      letter-spacing: 0.06em;
+    }
+
+    .product-badge.new { background: var(--green); }
+    .product-badge.hot { background: var(--amber); color: #0a0a0f; }
+
+    .product-body { padding: 18px; }
+
+    .product-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+
+    .product-desc {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 14px;
+      line-height: 1.6;
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .product-price {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--purple);
+    }
+
+    .add-btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      background: transparent;
+      color: var(--purple);
+      border: 1px solid var(--purple);
+      padding: 6px 14px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+      text-decoration: none;
+    }
+    .add-btn:hover { background: var(--purple); color: #fff; }
+
+    /* ── PROCESS ── */
+    .process-section {
+      background: #0c0c14;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .process-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 64px 40px;
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .process-step {
+      padding: 24px;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .step-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--purple);
+      margin-bottom: 12px;
+      letter-spacing: 0.08em;
+    }
+
+    .step-icon { font-size: 26px; margin-bottom: 12px; }
+
+    .step-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .step-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* ── STL UPLOAD ── */
+    .upload-section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 64px 40px;
+    }
+
+    .upload-box {
+      border: 1.5px dashed var(--border2);
+      border-radius: 12px;
+      padding: 48px;
+      text-align: center;
+      margin-bottom: 28px;
+      background: var(--bg2);
+      transition: border-color 0.2s;
+      cursor: pointer;
+    }
+    .upload-box:hover { border-color: var(--purple); }
+
+    .upload-icon { font-size: 40px; margin-bottom: 14px; }
+    .upload-title { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+    .upload-sub { font-size: 13px; color: var(--muted); margin-bottom: 20px; }
+
+    .upload-formats {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .format-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      background: var(--border);
+      border: 1px solid var(--border2);
+      color: var(--teal);
+      padding: 4px 12px;
+      border-radius: 20px;
+      letter-spacing: 0.06em;
+    }
+
+    /* ── CONTACT ── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .contact-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 22px;
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.2s;
+      text-align: center;
+    }
+    .contact-card:hover { border-color: var(--purple); transform: translateY(-2px); }
+    .contact-card.rec { border-color: var(--purple); }
+
+    .rec-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      background: var(--purple);
+      color: #fff;
+      padding: 3px 8px;
+      border-radius: 3px;
+      letter-spacing: 0.06em;
+      display: inline-block;
+      margin-bottom: 14px;
+    }
+
+    .contact-icon { font-size: 32px; margin-bottom: 14px; }
+    .contact-title { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+    .contact-desc { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 14px; }
+    .contact-detail {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--teal);
+      letter-spacing: 0.04em;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-logo {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      color: var(--border2);
+    }
+    .footer-logo span { color: var(--purple); }
+
+    .footer-text { font-size: 12px; color: var(--border2); }
+
+    /* ── WHATSAPP FLOAT ── */
+    .wa-float {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      width: 52px;
+      height: 52px;
+      background: #25d366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.35);
+      text-decoration: none;
+      transition: transform 0.2s;
+      z-index: 999;
+    }
+    .wa-float:hover { transform: scale(1.1); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 16px 20px; }
+      .nav-links { display: none; }
+      .hero { padding: 48px 20px 40px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+      .hero h1 { font-size: 32px; }
+      .printer-visual { display: none; }
+      .stats-row { grid-template-columns: 1fr; }
+      .section, .upload-section { padding: 48px 20px; }
+      .products-grid { grid-template-columns: 1fr; }
+      .process-grid { grid-template-columns: 1fr 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      footer { padding: 20px; flex-direction: column; text-align: center; }
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-content { animation: fadeUp 0.6s ease both; }
+    .printer-visual { animation: fadeUp 0.6s ease 0.2s both; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="logo" href="#">PRINT<span>.</span>3D</a>
+    <ul class="nav-links">
+      <li><a href="#produkte">Produkte</a></li>
+      <li><a href="#stl">Custom STL</a></li>
+      <li><a href="#prozess">Prozess</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+    <div class="nav-badge">A1 MINI POWERED</div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <div class="hero-tag">// Bambu Lab A1 Mini — Linz, Österreich</div>
+        <h1>Dein Design.<br /><em>Gedruckt.</em><br />Geliefert.</h1>
+        <p>Premium 3D-Print-on-Demand direkt aus Linz. Individuelle Objekte, präzise gedruckt — vom Entwurf bis zur Haustür.</p>
+        <div class="hero-btns">
+          <a class="btn-primary" href="#produkte">Jetzt bestellen →</a>
+          <a class="btn-ghost" href="#kontakt">Kontakt aufnehmen</a>
+        </div>
+      </div>
+      <div class="printer-visual">
+        <div class="printer-header">
+          <div class="dot dot-r"></div>
+          <div class="dot dot-y"></div>
+          <div class="dot dot-g"></div>
+          <span class="printer-title">bambu_a1mini — status.log</span>
+        </div>
+        <div class="code-line"><span class="ln">1</span><span class="cp">printer</span><span class="cg">.</span><span class="ct">connect</span><span class="cg">()</span></div>
+        <div class="code-line"><span class="ln">2</span><span class="cp">bed</span><span class="cg">.</span><span class="ct">temp</span><span class="cg"> = </span><span class="ca">60°C</span></div>
+        <div class="code-line"><span class="ln">3</span><span class="cp">nozzle</span><span class="cg">.</span><span class="ct">temp</span><span class="cg"> = </span><span class="ca">220°C</span></div>
+        <div class="code-line"><span class="ln">4</span><span class="cok">✓</span> <span class="cg">calibration</span> <span class="cok">passed</span></div>
+        <div class="code-line"><span class="ln">5</span><span class="ct">print</span><span class="cg">(</span><span class="ca">"order_#0042"</span><span class="cg">)</span></div>
+        <div class="progress-bar"><div class="progress-fill"></div></div>
+        <div class="progress-label"><span>layer 68 / 100</span><span>ETA: 1h 12m</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-row">
+    <div class="stat"><div class="stat-num">72h</div><div class="stat-label">Lieferzeit (AT)</div></div>
+    <div class="stat"><div class="stat-num">0.2mm</div><div class="stat-label">Druckpräzision</div></div>
+    <div class="stat"><div class="stat-num">12+</div><div class="stat-label">Filamentfarben</div></div>
+  </div>
+
+  <!-- PRODUCTS -->
+  <div id="produkte">
+    <div class="section">
+      <div class="section-header">
+        <span class="section-tag">// products</span>
+        <h2 class="section-title">Beliebte Produkte</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="products-grid">
+        <div class="product-card">
+          <div class="product-img">🪪<span class="product-badge hot">BELIEBT</span></div>
+          <div class="product-body">
+            <div class="product-name">Namensschild</div>
+            <div class="product-desc">Individuell mit Text & Logo — perfekt für Büro oder Schule.</div>
+            <div class="product-footer">
+              <span class="product-price">€ 6.90</span>
+              <a class="add-btn" href="https://wa.me/43XXXXXXXXX?text=Ich%20möchte%20ein%20Namensschild%20bestellen" target="_blank">+ Bestellen</a>
+            </div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img">📱<span class="product-badge">3D DRUCK</span></div>
+          <div class="product-body">
+            <div class="product-name">Handy-Ständer</div>
+            <div class="product-desc">Ergonomischer Ständer, anpassbar für jedes Gerät.</div>
+            <div class="product-footer">
+              <span class="product-price">€ 8.50</span>
+              <a class="add-btn" href="https://wa.me/43XXXXXXXXX?text=Ich%20möchte%20einen%20Handy-Ständer%20bestellen" target="_blank">+ Bestellen</a>
+            </div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img">🎮<span class="product-badge new">NEU</span></div>
+          <div class="product-body">
+            <div class="product-name">Controller-Halter</div>
+            <div class="product-desc">Gaming-Setup aufwerten — passt für PS5 & Xbox.</div>
+            <div class="product-footer">
+              <span class="product-price">€ 11.90</span>
+              <a class="add-btn" href="https://wa.me/43XXXXXXXXX?text=Ich%20möchte%20einen%20Controller-Halter%20bestellen" target="_blank">+ Bestellen</a>
+            </div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img">🗝️<span class="product-badge hot">BELIEBT</span></div>
+          <div class="product-body">
+            <div class="product-name">Schlüsselanhänger</div>
+            <div class="product-desc">Mit Name oder Wunschform — klein, aber persönlich.</div>
+            <div class="product-footer">
+              <span class="product-price">€ 4.50</span>
+              <a class="add-btn" href="https://wa.me/43XXXXXXXXX?text=Ich%20möchte%20einen%20Schlüsselanhänger%20bestellen" target="_blank">+ Bestellen</a>
+            </div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img">🌱<span class="product-badge new">NEU</span></div>
+          <div class="product-body">
+            <div class="product-name">Blumentopf</div>
+            <div class="product-desc">Minimalistische Designs — individuell in Größe & Farbe.</div>
+            <div class="product-footer">
+              <span class="product-price">€ 9.90</span>
+              <a class="add-btn" href="https://wa.me/43XXXXXXXXX?text=Ich%20möchte%20einen%20Blumentopf%20bestellen" target="_blank">+ Bestellen</a>
+            </div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img">⚙️</div>
+          <div class="product-body">
+            <div class="product-name">Custom Objekt</div>
+            <div class="product-desc">Deine STL-Datei — wir drucken exakt nach deinen Maßen.</div>
+            <div class="product-footer">
+              <span class="product-price">ab € 5.00</span>
+              <a class="add-btn" href="#stl">↗ STL senden</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROCESS -->
+  <div id="prozess" class="process-section">
+    <div class="process-inner">
+      <div class="section-header">
+        <span class="section-tag">// process</span>
+        <h2 class="section-title">Wie es funktioniert</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="process-grid">
+        <div class="process-step">
+          <div class="step-num">STEP_01</div>
+          <div class="step-icon">🎨</div>
+          <div class="step-title">Design wählen</div>
+          <div class="step-desc">Aus dem Katalog auswählen oder eigene STL-Datei hochladen.</div>
+        </div>
+        <div class="process-step">
+          <div class="step-num">STEP_02</div>
+          <div class="step-icon">⚙️</div>
+          <div class="step-title">Konfigurieren</div>
+          <div class="step-desc">Farbe, Material, Größe und Text nach Wunsch einstellen.</div>
+        </div>
+        <div class="process-step">
+          <div class="step-num">STEP_03</div>
+          <div class="step-icon">🖨️</div>
+          <div class="step-title">Drucken</div>
+          <div class="step-desc">Bambu A1 Mini druckt präzise mit 0,2 mm Genauigkeit.</div>
+        </div>
+        <div class="process-step">
+          <div class="step-num">STEP_04</div>
+          <div class="step-icon">📦</div>
+          <div class="step-title">Lieferung</div>
+          <div class="step-desc">Verpackt und versendet — in 72h in ganz Österreich.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STL UPLOAD -->
+  <div id="stl">
+    <div class="upload-section">
+      <div class="section-header">
+        <span class="section-tag">// custom_print</span>
+        <h2 class="section-title">Eigene STL-Datei einreichen</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="upload-box" onclick="window.open('https://wa.me/43XXXXXXXXX?text=Ich%20möchte%20meine%20STL-Datei%20drucken%20lassen', '_blank')">
+        <div class="upload-icon">📁</div>
+        <div class="upload-title">Datei per WhatsApp oder E-Mail senden</div>
+        <div class="upload-sub">Kostenlose Dateiprüfung — Angebot innerhalb von 2 Stunden. Klicken um WhatsApp zu öffnen.</div>
+        <div class="upload-formats">
+          <span class="format-pill">.STL</span>
+          <span class="format-pill">.OBJ</span>
+          <span class="format-pill">.3MF</span>
+          <span class="format-pill">.STEP</span>
+        </div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:0;">
+        <div style="background:var(--bg2); border:1px solid var(--border); border-radius:10px; padding:20px;">
+          <div style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--border2); letter-spacing:0.1em; margin-bottom:10px;">// material optionen</div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <div style="display:flex; justify-content:space-between; padding:8px 12px; background:var(--border); border-radius:6px; font-size:13px;">
+              <span>PLA — Standard</span><span style="font-family:'JetBrains Mono',monospace; color:var(--purple); font-size:12px;">Basis</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; padding:8px 12px; background:var(--border); border-radius:6px; font-size:13px;">
+              <span>PETG — Robust</span><span style="font-family:'JetBrains Mono',monospace; color:var(--purple); font-size:12px;">+€ 1.50</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; padding:8px 12px; background:var(--border); border-radius:6px; font-size:13px;">
+              <span>TPU — Flexibel</span><span style="font-family:'JetBrains Mono',monospace; color:var(--purple); font-size:12px;">+€ 2.00</span>
+            </div>
+          </div>
+        </div>
+        <div style="background:var(--bg2); border:1px solid var(--border); border-radius:10px; padding:20px;">
+          <div style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--border2); letter-spacing:0.1em; margin-bottom:10px;">// druckqualität</div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <div style="display:flex; justify-content:space-between; padding:8px 12px; background:var(--border); border-radius:6px; font-size:13px;">
+              <span>Entwurf</span><span style="font-family:'JetBrains Mono',monospace; color:var(--muted); font-size:12px;">0.3mm — schnell</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; padding:8px 12px; background:var(--border); border-radius:6px; border:1px solid var(--purple); font-size:13px;">
+              <span>Standard ★</span><span style="font-family:'JetBrains Mono',monospace; color:var(--purple); font-size:12px;">0.2mm — empfohlen</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; padding:8px 12px; background:var(--border); border-radius:6px; font-size:13px;">
+              <span>Fein</span><span style="font-family:'JetBrains Mono',monospace; color:var(--muted); font-size:12px;">0.1mm — präzise</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div id="kontakt" style="background:#0c0c14; border-top:1px solid var(--border);">
+    <div class="section">
+      <div class="section-header">
+        <span class="section-tag">// contact</span>
+        <h2 class="section-title">Bestellung aufgeben</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card rec">
+          <div class="rec-badge">EMPFOHLEN</div>
+          <div class="contact-icon">💬</div>
+          <div class="contact-title">WhatsApp</div>
+          <div class="contact-desc">Direkter Kontakt — schreib einfach, was du willst. Schnellste Antwort.</div>
+          <div class="contact-detail">↳ Antwort in &lt; 2h</div>
+          <br/>
+          <a class="btn-primary" href="https://wa.me/43XXXXXXXXX" target="_blank" style="width:100%; text-align:center;">WhatsApp öffnen →</a>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon">📧</div>
+          <div class="contact-title">E-Mail</div>
+          <div class="contact-desc">Für komplexere Bestellungen mit Dateianhang oder eigenem Design.</div>
+          <div class="contact-detail">↳ Antwort in &lt; 24h</div>
+          <br/>
+          <a class="btn-ghost" href="mailto:deine@email.at" style="width:100%; text-align:center;">E-Mail senden</a>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon">📸</div>
+          <div class="contact-title">Instagram DM</div>
+          <div class="contact-desc">Du hast uns auf Instagram gefunden? Schreib direkt via DM.</div>
+          <div class="contact-detail">↳ Antwort in &lt; 6h</div>
+          <br/>
+          <a class="btn-ghost" href="https://instagram.com/DEIN_INSTAGRAM" target="_blank" style="width:100%; text-align:center;">Instagram öffnen</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">PRINT<span>.</span>3D &mdash; Linz, AT</div>
+    <div class="footer-text">Powered by Bambu Lab A1 Mini &nbsp;·&nbsp; © 2025</div>
+    <div class="footer-text">Alle Preise inkl. MwSt.</div>
+  </footer>
+
+  <!-- WHATSAPP FLOAT BUTTON -->
+  <a class="wa-float" href="https://wa.me/43XXXXXXXXX" target="_blank" title="WhatsApp">💬</a>
+
+  <script>
+    // Smooth scroll für Nav-Links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
